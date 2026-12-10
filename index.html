@@ -107,13 +107,21 @@ h2.h1{font-size:18px;line-height:1.3;font-weight:600;margin:0;color:var(--g900)}
 @keyframes blink{to{visibility:hidden}}
 .field .eye{position:absolute;right:0;top:50%;transform:translateY(-50%);border:0;background:transparent;padding:4px;display:grid;place-items:center}
 .ferr{font-size:12px;line-height:1.4;color:var(--err);margin-top:6px}
-.checks{display:flex;flex-direction:column;gap:5px;margin-top:28px}
-.checks div{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:400;color:var(--g700)}
-.checks div.ok{color:var(--g900)}
-.checks div.just{animation:rulein var(--m1) ease both}
-.checks div.just svg polyline{stroke-dasharray:24;stroke-dashoffset:24;animation:draw 260ms var(--ease) forwards}
-@keyframes rulein{from{color:var(--g700)}to{color:var(--g900)}}
+.reqs{margin-top:24px}
+.reqs .rt{font-size:12px;font-weight:500;color:var(--g700)}
+.reqs ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.reqs li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:400;color:var(--g600);transition:color .2s}
+.reqs li .mk{width:16px;height:16px;display:grid;place-items:center;flex:none}
+.reqs li .dot{width:9px;height:9px;border-radius:50%;background:var(--g500);display:block}
+.reqs li.ok{color:#06a217}
+.reqs li.bad{color:var(--err)}
+.reqs li.just svg polyline{stroke-dasharray:24;stroke-dashoffset:24;animation:draw 260ms var(--ease) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
+.band{margin-top:16px;background:var(--g300);border-radius:12px;padding:12px 12px 8px;text-align:center}
+.band span{display:block;font-size:12px;font-weight:400;color:var(--g700)}
+.band button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--pd);font:600 14px var(--font);padding:8px 8px 4px;text-decoration:none}
+.sup{margin-top:auto;padding-top:24px;display:flex;justify-content:center}
+.sup button{border:0;background:transparent;color:var(--pd);font:600 14px var(--font);padding:12px 16px;text-decoration:none}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:24px;border:0;font:600 16px var(--font);padding:0 16px;transition:background .2s,transform .1s}
 .btn:active:not(:disabled){transform:scale(.985)}
 .btn.primary{background:var(--pd);color:#fff}
@@ -214,13 +222,14 @@ h2.h1{font-size:18px;line-height:1.3;font-weight:600;margin:0;color:var(--g900)}
 .home .card b{color:var(--g900);display:block;font-size:15px;margin-bottom:4px}
 
 /* overlays */
-.toast{position:absolute;top:52px;left:15px;right:15px;z-index:70;border-radius:8px;background:var(--g400);padding:18px 12px 14px;display:flex;gap:12px;animation:tin .3s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.toast{position:absolute;top:52px;left:15px;right:15px;z-index:70;border-radius:8px;background:var(--g400);padding:20px 12px 12px;display:flex;gap:12px;animation:tin .3s cubic-bezier(.2,.8,.2,1);overflow:hidden}
 .toast.err{background:var(--errl)}
 .toast .ti{flex:none;padding-top:1px}
 .toast .tb{flex:1;min-width:0}
 .toast .t1{font:600 14px/1.3 var(--font);color:var(--g900)}
-.toast .t2{font:400 12px/1.45 var(--font);color:var(--g900);margin-top:4px}
-.toast .tbtn{margin-top:12px;height:41px;padding:0 16px;border-radius:24px;border:0;background:var(--pd);color:#fff;font:400 12px var(--font)}
+.toast .t2{font:400 12px/1.45 var(--font);color:var(--g900)}
+.toast .tbtn{margin-top:10px;height:41px;padding:0 16px;border-radius:24px;border:0;background:var(--pd);color:#fff;font:400 12px var(--font)}
+.toast .tbtn.semi{height:44px;font:600 14px var(--font)}
 .toast .tx{flex:none;border:0;background:transparent;padding:0;height:44px;width:44px;margin:-10px -8px -10px 0;display:grid;place-items:center}
 .toast.out{animation:tout 200ms var(--ease) forwards}
 @keyframes tout{to{opacity:0;transform:translateY(-12px)}}
@@ -299,7 +308,7 @@ body[data-os="android"] .homebar.light{background:#fff;opacity:.8}
 <body>
 <div class="stage">
   <div class="toolbar" role="toolbar" aria-label="Controles do concept">
-    <span class="ver">Acesso</span><span class="lab" style="text-transform:none;letter-spacing:0">arquivo de 26/11 · v1</span><span class="div"></span><span class="lab">FLUXO</span><div class="seg" role="group" aria-label="Fluxo"><button id="f-pa" aria-pressed="true">Primeiro acesso</button><button id="f-rd" aria-pressed="false">Redefinição</button></div><span class="div"></span><span class="lab">CENÁRIO</span>
+    <span class="ver">Acesso</span><span class="lab" style="text-transform:none;letter-spacing:0">arquivo de 10/12 · v2</span><span class="div"></span><span class="lab">FLUXO</span><div class="seg" role="group" aria-label="Fluxo"><button id="f-pa" aria-pressed="true">Primeiro acesso</button><button id="f-rd" aria-pressed="false">Redefinição</button></div><span class="div"></span><span class="lab">CENÁRIO</span>
     <label class="picker"><span class="sr">Escolher cenário</span>
       <select id="scenario"></select>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l4-4 4 4M16 15l-4 4-4-4"/></svg>
@@ -400,10 +409,12 @@ var P={ /* ícones (Feather) */
  'alert-circle':'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
  'check':'<polyline points="20 6 9 17 4 12"/>','circle':'<circle cx="12" cy="12" r="10"/>',
  'message':'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ 'face-id':'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/>',
+ 'fingerprint':'<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>',
  'dollar':'<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'
 };
 function ic(n,sz,col,sw){return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="'+(col||'currentColor')+'" stroke-width="'+(sw||2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[n]+'</svg>';}
-var LOGO='<svg width="24" height="27" viewBox="0 0 24 27" aria-hidden="true"><path d="M0 0l11 6-11 6z" fill="#239687"/><path d="M12 7l11 6-11 6z" fill="#28bea5"/><path d="M0 15l11 6-11 6z" fill="#239687"/></svg>';
+var LOGO='<svg width="24" height="27" viewBox="0 0 24 27.22" fill="none" aria-hidden="true"><path d="M0.00611098 1.36131C0.0137694 1.12268 0.0824271 0.889852 0.20562 0.684568C0.328813 0.479285 0.502611 0.308236 0.710686 0.187379C0.933534 0.0596085 1.18751 -0.00510064 1.445 0.000313976C1.7025 0.00572859 1.95358 0.0810556 2.17074 0.218078C2.17074 0.218078 10.3481 4.88763 10.3645 4.89575L10.3718 4.90388C10.5847 5.03335 10.7592 5.21639 10.8774 5.43434C10.9956 5.65228 11.0533 5.89733 11.0446 6.14452C11.0359 6.39171 10.9611 6.63219 10.8278 6.84145C10.6946 7.05071 10.5076 7.22126 10.286 7.33572C10.286 7.33572 2.10772 12.0134 2.09221 12.0206H2.08408C1.87281 12.1361 1.63479 12.1955 1.39343 12.1928C1.15207 12.1901 0.915592 12.1255 0.70701 12.0053C0.483528 11.8776 0.299637 11.6917 0.175432 11.4678C0.0512269 11.244 -0.00851418 10.9907 0.00254634 10.7356V1.36131H0.00611098Z" fill="#239687"/><path d="M12.9598 9.09389C12.9675 8.85527 13.0362 8.62248 13.1594 8.41721C13.2826 8.21194 13.4563 8.04087 13.6643 7.91995C13.8871 7.79208 14.1411 7.72732 14.3987 7.73274C14.6562 7.73815 14.9073 7.81353 15.1244 7.95065C15.1244 7.95065 23.3018 12.6202 23.3182 12.6283L23.3264 12.6365C23.5394 12.7659 23.7139 12.9489 23.832 13.1669C23.9502 13.3848 24.0079 13.6299 23.9991 13.8771C23.9904 14.1243 23.9156 14.3648 23.7824 14.574C23.6491 14.7833 23.4621 14.9538 23.2405 15.0683L15.0469 19.746L15.0386 19.7541C14.8186 19.8705 14.5714 19.9273 14.322 19.9187C14.0727 19.9101 13.83 19.8365 13.6187 19.7052C13.4073 19.5739 13.2349 19.3897 13.1187 19.1712C13.0025 18.9527 12.9468 18.7077 12.9571 18.461L12.9598 9.09389Z" fill="#239687"/><path d="M0.00500687 16.3908C0.0126653 16.1521 0.081323 15.9193 0.204516 15.714C0.327708 15.5087 0.501507 15.3377 0.709582 15.2168C0.932397 15.089 1.18638 15.0242 1.4439 15.0296C1.70141 15.035 1.95251 15.1104 2.16964 15.2475C2.16964 15.2475 10.347 19.9171 10.3634 19.9252L10.3707 19.9333C10.5836 20.0628 10.7581 20.2458 10.8763 20.4638C10.9945 20.6817 11.0522 20.9268 11.0435 21.174C11.0348 21.4212 10.96 21.6616 10.8267 21.8709C10.6935 22.0801 10.5065 22.2507 10.2849 22.3652L2.09111 27.0428L2.08297 27.051C1.86379 27.1694 1.61667 27.228 1.36704 27.2209C1.11741 27.2137 0.874194 27.1409 0.66235 27.01C0.450506 26.8792 0.277666 26.6949 0.161517 26.4761C0.0453686 26.2574 -0.00985417 26.0119 0.00144222 25.7651V16.3908H0.00500687Z" fill="#239687"/></svg>';
 
 /* ======================================================================
    Blocos de interface
@@ -419,6 +430,9 @@ function prog(){
   for(var i=1;i<=3;i++){var a=seg(from,i),b=seg(to,i);h+='<i class="'+(a!==b?'mv':'')+'" style="--f0:'+a+';--f1:'+b+'"></i>';}
   return h+'</div>';
 }
+function bioName(){return OS==='ios'?'Face ID':'biometria';}
+function bio(){return '<div class="band"><span>Sem acesso a esses dados?</span><button data-act="bio">'+ic(OS==='ios'?'face-id':'fingerprint',16,'var(--pd)',1.5)+'Atualizar com '+bioName()+'</button></div>';}
+function sup(){return '<div class="sup"><button data-act="support">Falar com o suporte</button></div>';}
 function chip(){return '<span class="chip">'+ic(S.tipo==='pj'?'building':'user',16,'var(--pd)')+(S.tipo==='pj'?'Empresas':'Você')+'</span>';}
 function btn(label,o){
   o=o||{};
@@ -435,15 +449,19 @@ function field(id,o){
 }
 function rules(p){
   return [
-    ['Pelo menos 8 caracteres',p.length>=8],
-    ['Letras maiúsculas e minúsculas',/[a-zà-ú]/.test(p)&&/[A-ZÀ-Ú]/.test(p)],
-    ['Pelo menos 1 número',/\d/.test(p)],
-    ['Pelo menos 1 símbolo (como @ ou #)',/[^A-Za-z0-9À-ú\s]/.test(p)]
+    ['No mínimo 8 dígitos',p.length>=8],
+    ['1 letra maiúscula',/[A-ZÀ-Ú]/.test(p)],
+    ['1 letra minúscula',/[a-zà-ú]/.test(p)],
+    ['1 número',/\d/.test(p)],
+    ['1 símbolo (ex: @, #, $, %, &)',/[^A-Za-z0-9À-ú\s]/.test(p)]
   ];
 }
 function checks(p){
-  var now=rules(p).map(function(r){return r[1];}), prev=S.prevRules||now;
-  return '<div class="checks" aria-live="polite">'+rules(p).map(function(r,i){var just=r[1]&&!prev[i];return '<div class="'+(r[1]?'ok':'')+(just?' just':'')+'">'+ic(r[1]?'check-circle':'circle',16,r[1]?'var(--pd)':'var(--g500)')+r[0]+'</div>';}).join('')+'</div>';
+  var prev=S.prevRules||rules(p).map(function(r){return r[1];});
+  return '<div class="reqs" aria-live="polite"><div class="rt">Sua senha deve conter:</div><ul>'+rules(p).map(function(r,i){
+    var st=r[1]?'ok':(p.length&&S.pw1Left?'bad':'idle'), just=r[1]&&!prev[i];
+    var mk=st==='ok'?ic('check',16,'#06a217',2):st==='bad'?ic('x',16,'var(--err)',2):'<span class="dot"></span>';
+    return '<li class="'+(st==='idle'?'':st)+(just?' just':'')+'"><span class="mk">'+mk+'</span>'+r[0]+'</li>';}).join('')+'</ul></div>';
 }
 function optCard(o){
   return '<button class="opt-card'+(o.sel?' sel':'')+'" data-act="'+o.act+'" data-arg="'+(o.arg||'')+'" '+(o.radio?'role="radio" aria-checked="'+(!!o.sel)+'"':'')+'>'+
@@ -463,7 +481,7 @@ V.welcome=function(){
     hs(24,561,345,48,'welcome-cliente','Entrar')+hs(24,625,345,48,'welcome-primeiro','Criar conta')+
     hs(25,749,165.5,74,'snack','Fazer recarga',true)+hs(202.5,749,165.5,74,'snack','Venha para Algar',true)+'</div>';
 };
-function quick(){return '<div class="quick"><button data-act="snack" data-arg="Fora do escopo deste concept">'+ic('dollar',20,'var(--pm)')+'Fazer recarga</button><button data-act="snack" data-arg="Fora do escopo deste concept"><svg width="18" height="20" viewBox="0 0 24 27" aria-hidden="true"><path d="M0 0l11 6-11 6z" fill="#239687"/><path d="M12 7l11 6-11 6z" fill="#28bea5"/><path d="M0 15l11 6-11 6z" fill="#239687"/></svg>Venha para Algar</button></div>';}
+function quick(){return '<div class="quick"><button data-act="snack" data-arg="Fora do escopo deste concept">'+ic('dollar',20,'var(--pm)')+'Fazer recarga</button><button data-act="snack" data-arg="Fora do escopo deste concept">'+LOGO.replace('width="24" height="27"','width="18" height="20"')+'Venha para Algar</button></div>';}
 
 V.conta=function(){
   return '<div class="sheet enter '+S.dir+'" data-scroll>'+
@@ -515,7 +533,7 @@ V.metodo=function(){
    optCard({act:'metodo-sel',arg:'sms',icon:'smartphone',g:true,title:pa?'SMS':'Código por SMS',desc:PHONE,radio:true,sel:S.metodo==='sms'})+
    optCard({act:'metodo-sel',arg:'email',icon:'mail',g:true,title:pa?'E-mail':'Link por e-mail',desc:MAIL,radio:true,sel:S.metodo==='email'})+
    '</div><div class="block" style="margin-top:24px">'+btn('Continuar',{act:'metodo-go'})+'</div>'+
-   '<div class="pinned"><span>Não tem acesso aos contatos?</span><button data-act="support">Fale com o suporte</button></div></div></div>';
+   '<div class="divider" style="margin-top:24px">ou</div>'+bio()+sup()+'</div></div>';
 };
 
 function ladder(kind){ /* kind: 'codigo' | 'link' */
@@ -526,10 +544,9 @@ function ladder(kind){ /* kind: 'codigo' | 'link' */
   var h='';
   h+= done ? '<div class="'+(S.justExpired?'fadein':'')+'" style="margin-top:12px">'+btn(link?'Reenviar link':'Reenviar código',{act:'resend',kind:'tertiary'})+'</div>'
            : '<div class="timer" aria-live="off">'+(link?'Reenviar link em ':'Reenviar código em ')+fmtTime(S.timer)+'</div>';
-  if(lvl>=2) h+='<div class="divider" style="margin-top:16px">ou</div><div style="margin-top:16px">'+optCard({act:'alt-channel',icon:alt.i,title:alt.t,desc:alt.d})+'</div>';
-  var q=link?'Não está recebendo o e-mail?':'Não está recebendo o código?';
-  if(lvl>=3) h+='<div class="pinned"><span>'+q+'</span>'+btn('Falar com o suporte',{act:'support',kind:'primary'})+'</div>';
-  else if(lvl>=1) h+='<div class="pinned"><span>'+q+'</span><button data-act="support">Fale com o suporte</button></div>';
+  h+='<div class="divider" style="margin-top:16px">'+(lvl>=2?'Outras opções':'ou')+'</div><div style="margin-top:16px">'+optCard({act:'alt-channel',icon:alt.i,title:alt.t,desc:alt.d})+'</div>';
+  if(lvl>=2) h+=bio();
+  h+=sup();
   return h;
 }
 
@@ -563,7 +580,7 @@ V.senha=function(){
   var pa=S.flow==='pa', r=rules(S.pw1), all=r.every(function(x){return x[1];});
   var match=S.pw1.length>0&&S.pw1===S.pw2, mism=S.touched2&&S.pw2.length>0&&S.pw1!==S.pw2;
   var h1=pa?'Falta pouco! Crie sua senha':'Crie sua nova senha';
-  var sub=pa?'Ela protege o seu acesso ao app, por isso garanta que seja uma senha forte':'Escolha uma senha que você ainda não usou';
+  var sub='Ela vai proteger o seu acesso ao app, por isso garanta que seja uma senha forte';
   var can=all&&match&&!S.saving;
   return '<div class="sheet enter '+S.dir+'" data-scroll>'+stick(hdr(true)+prog(3))+'<div class="pg">'+
    '<div class="titleblk top24"><h2 class="h1">'+h1+'</h2><p class="sub">'+sub+'</p></div>'+
@@ -582,9 +599,9 @@ V.sucesso=function(){
   var pj=S.tipo==='pj', doc=pj?'CNPJ':'CPF';
   var d=pj?fmtCnpj(digits(S.cnpj)||digits(TEST_CNPJ)):fmtCpf(digits(S.cpf)||digits(TEST_CPF));
   var title=pa?'Boas-vindas à Algar!':'Senha redefinida!';
-  var txt=pa?'Seu acesso está pronto. Para acessar sua conta você deve utilizar seu '+doc+': '+d:'Sua nova senha já está valendo. Para entrar, use o seu '+doc+' e a nova senha definida.';
+  var txt=pa?'Seu acesso está pronto. Para acessar sua conta você deve utilizar seu '+doc+': '+d:'Sua nova senha já está valendo. Você já está com a sua conta aberta.';
   return '<div class="win enter"><div class="mid"><div class="check">'+ic('check',44,'var(--pm)',2.4)+'</div><h2>'+title+'</h2><p>'+txt+'</p></div>'+
-   btn(pa?'Entrar no aplicativo':'Entrar na minha conta',{act:'sucesso-go',kind:'white'})+'</div>';
+   btn('Entrar no aplicativo',{act:'sucesso-go',kind:'white'})+'</div>';
 };
 
 V.home=function(){
@@ -623,8 +640,8 @@ function toastHTML(){
   if(S.toast){
     var t=S.toast, err=t.kind==='err';
     h+='<div class="toast'+(err?' err':'')+(S.toastOut?' out':'')+'" role="status" aria-live="polite">'+(err?'<span class="line"></span>':'')+
-      '<span class="ti">'+ic(err?'alert-circle':'info',24,err?'var(--err)':'var(--pm)')+'</span><div class="tb"><div class="t1">'+esc(t.title)+'</div>'+(t.desc?'<div class="t2">'+esc(t.desc)+'</div>':'')+
-      (t.btn?'<button class="tbtn" data-act="toast-btn">'+esc(t.btn)+'</button>':'')+'</div><button class="tx" data-act="toast-close" aria-label="Fechar aviso">'+ic('x',24,'var(--g900)')+'</button></div>';
+      '<span class="ti">'+ic(err?'alert-circle':'info',24,err?'var(--err)':'var(--pm)')+'</span><div class="tb"><div class="t2">'+esc(t.desc)+'</div>'+
+      (t.btn?'<button class="tbtn'+(t.act==='support'?' semi':'')+'" data-act="toast-btn">'+esc(t.btn)+'</button>':'')+'</div><button class="tx" data-act="toast-close" aria-label="Fechar aviso">'+ic('x',24,'var(--g900)')+'</button></div>';
   }
     return h;
 }
@@ -761,6 +778,7 @@ var ORD={welcome:0,conta:1,login:1,doc:2,metodo:3,codigo:4,email:4,senha:5,loadi
 function go(scr,focus,o){
   clr('toast');S.toast=null;S.toastOut=false;clr('sheetOut');S.sheet=null;S.sheetOut=false;
   S.dir=(ORD[scr]<ORD[S.screen])?'back':'fwd';S.progFrom=PV[S.screen];
+  if(scr==='senha')S.pw1Left=false;
   S.screen=scr;S.focus=focus||null;S.focusAnim=focus||'';
   if(scr!=='codigo'&&scr!=='email'){clr('timer');clr('arrive');S.notif=null;S.arrived=false;}
   render({enter:true});
@@ -822,7 +840,7 @@ function onDocChange(){
   if(d.length===docMax()&&S.screen==='doc'){
     if(!docValid()){
       S.invalid=true;
-      if(S.flow==='rd'){S.cpfFails++;if(S.cpfFails>=3){clr('toast');S.toastOut=false;S.toast={kind:'neutral',persist:true,title:'Quer falar com a gente?',desc:'Nosso atendimento pode ajudar você a recuperar o acesso',btn:'Falar com o suporte',act:'support'};}}
+      if(S.flow==='rd'){S.cpfFails++;if(S.cpfFails>=3){clr('toast');S.toastOut=false;S.toast={kind:'neutral',persist:true,desc:'Não conseguiu recuperar sua senha? Nosso suporte pode ajudar você.',btn:'Falar com o suporte',act:'support'};}}
     }
   }
 }
@@ -871,7 +889,7 @@ function onEnter(){
   if(f==='doc'){S.focus=null;render({enter:false});return;}
   S.focus=null;afterBlur(f);render({enter:false});
 }
-function afterBlur(f){if(f==='pw2')S.touched2=true;}
+function afterBlur(f){if(f==='pw2')S.touched2=true;if(f==='pw1')S.pw1Left=true;}
 function updateOtp(pop){ /* atualiza as caixas no lugar, para a borda e o pop animarem de verdade */
   if(S.screen!=='codigo'||S.codeStatus!=='idle')return false;
   var row=document.querySelector('#app .otp');if(!row||row.children.length!==6)return false;
@@ -919,8 +937,7 @@ var SCN=[
  {id:'pa-enc',g:'pa',grp:2,t:'Conta encerrada há mais de 180 dias',scen:{cpf:'enc'},start:'doc'},
  {id:'pa-tem',g:'pa',grp:2,t:'Já tem conta no app',scen:{cpf:'tem'},start:'doc'},
  {id:'rd-sem',g:'rd',grp:2,t:'CPF sem cadastro',scen:{cpf:'sem'},start:'doc'},
- {id:'rd-cpf3',g:'rd',grp:2,t:'CPF inválido na 3ª tentativa · suporte',scen:{},start:'doc-empty',fails:2},
- {id:'rd-usada',g:'rd',grp:2,t:'Senha já usada',scen:{usada:true},start:'senha'}
+ {id:'rd-cpf3',g:'rd',grp:2,t:'CPF inválido na 3ª tentativa · suporte',scen:{},start:'doc-empty',fails:2}
 ];
 var GROUPS=['Jornadas principais','Jornadas alternativas','Casos especiais'];
 var BUILT='';
@@ -965,8 +982,8 @@ function docGo(){
   T.doc=setTimeout(function(){
     S.loadingDoc=false;var r=S.scen.cpf,pa=S.flow==='pa';
     if(r==='ok'){S.metodo=null;go('metodo',null);return;}
-    if(pa&&r==='sem'){toast({kind:'neutral',persist:true,title:'Não encontramos esse CPF',desc:'Confira os números ou, se ainda não é cliente, conheça as ofertas da Algar',btn:'Ver ofertas Algar',act:'offers'});}
-    else if(pa&&r==='enc'){toast({kind:'neutral',persist:true,title:'Essa conta não está mais ativa',desc:'Volte para a Algar e aproveite nossas ofertas imperdíveis!',btn:'Ver ofertas Algar',act:'offers'});}
+    if(pa&&r==='sem'){toast({kind:'neutral',persist:true,desc:'Não encontramos esse CPF. Se ainda não é cliente, conheça nossas ofertas.',btn:'Ver ofertas Algar',act:'offers'});}
+    else if(pa&&r==='enc'){toast({kind:'neutral',persist:true,desc:'Essa conta não está mais ativa. Volte para a Algar e veja nossas ofertas!',btn:'Ver ofertas Algar',act:'offers'});}
     else if(pa&&r==='tem'){S.sheet='jatem';S.focus=null;}
     else if(!pa&&r==='sem'){S.sheet='sem';S.focus=null;}
     else {S.metodo=null;go('metodo',null);return;}
@@ -1003,8 +1020,8 @@ function act(a,arg){
     case 'login-go':if(docValid()&&S.lpass.length){S.focus=null;S.saving=true;render({enter:false});setTimeout(function(){S.saving=false;go('home',null);},900);}break;
     case 'doc-go':docGo();break;
     case 'toast-close':hideToast();break;
-    case 'toast-btn':{var t=S.toast;if(t&&t.act==='offers')snack('No app, abre as ofertas no e-commerce da Algar');else snack('No app, abre a central de atendimento');break;}
-    case 'support':snack('No app, abre a central de atendimento');break;
+    case 'toast-btn':{var t=S.toast;if(t&&t.act==='offers')snack('No app, abre as ofertas no e-commerce da Algar');else snack('Leva para a Central de atendimento');break;}
+    case 'support':snack('Leva para a Central de atendimento');break;
     case 'offers':snack('No app, abre as ofertas no e-commerce da Algar');break;
     case 'snack':snack(arg);break;
     case 'sheet-close':closeSheet(function(){if(S.screen==='doc'){S.focus='doc';S.focusAnim='doc';}render({enter:false});});break;
@@ -1020,14 +1037,11 @@ function act(a,arg){
       S.focus=null;S.saving=true;S.pwErr='';go('loading',null);
       clr('save');T.save=setTimeout(function(){
         S.saving=false;
-        if(S.scen.erro){go('senha',null);toast({kind:'err',title:S.flow==='pa'?'Não foi possível criar sua senha agora. Tente novamente em instantes.':'Não foi possível redefinir sua senha agora. Tente novamente em instantes.'},6000);return;}
-        if(S.flow==='rd'&&S.scen.usada&&!S.usedShown){S.usedShown=true;go('senha','pw1');S.pwErr='Essa senha já foi usada antes. Escolha uma nova';render({enter:false});return;}
+        if(S.scen.erro){go('senha',null);toast({kind:'err',desc:S.flow==='pa'?'Não foi possível criar sua senha agora. Tente novamente em instantes.':'Não foi possível redefinir sua senha agora. Tente novamente em instantes.'},6000);return;}
         go('sucesso',null);
       },1700);break;}
-    case 'sucesso-go':
-      if(S.flow==='pa'){S.saving=true;S.focus=null;go('home',null);}
-      else{S.lpass='';go('login',null);}
-      break;
+    case 'sucesso-go':S.saving=true;S.focus=null;go('home',null);break;
+    case 'bio':snack('No app, abre a atualização cadastral com '+bioName()+' (fluxo que já existe)');break;
     case 'notif-tap':{
       clr('notif');var n=S.notif;S.notif=null;
       if(n&&n.kind==='mail'&&S.screen==='email'){openMail();return;}
