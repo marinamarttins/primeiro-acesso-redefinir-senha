@@ -402,6 +402,7 @@ var P={ /* ícones (Feather) */
  'check-circle':'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
  'eye':'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
  'eye-off':'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>',
+ 'alert-triangle':'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
  'alert-circle':'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
  'check':'<polyline points="20 6 9 17 4 12"/>','circle':'<circle cx="12" cy="12" r="10"/>',
  'message':'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
@@ -602,12 +603,12 @@ function setLayer(id,html){if(LAST[id]===html)return;LAST[id]=html;var el=docume
 function sheetHTML(){
   var h='';
   if(S.sheet==='generic'){
-    h+='<div class="scrim" data-act="sheet-close"></div><div class="bsheet" role="dialog" aria-modal="true" aria-label="Não é possível criar conta com esse CPF">'+ic('info',32,'var(--pm)')+
+    h+='<div class="scrim" data-act="sheet-close"></div><div class="bsheet" role="dialog" aria-modal="true" aria-label="Não é possível criar conta com esse CPF">'+ic('alert-triangle',32,'#d2b212')+
       '<h3>Não é possível criar conta com esse CPF</h3><p>Isso pode acontecer se você já possui uma conta ou se ainda não é cliente Algar. Escolha como deseja continuar.</p>'+
       '<div class="stack">'+btn('Ir para o login',{act:'sheet-login'})+btn('Ver ofertas Algar',{act:'offers',kind:'secondary'})+'</div></div>';
   }
   if(S.sheet==='sem'){
-    h+='<div class="scrim" data-act="sheet-close"></div><div class="bsheet" role="dialog" aria-modal="true" aria-label="Não foi possível continuar com esse CPF">'+ic('info',32,'var(--pm)')+
+    h+='<div class="scrim" data-act="sheet-close"></div><div class="bsheet" role="dialog" aria-modal="true" aria-label="Não foi possível continuar com esse CPF">'+ic('alert-triangle',32,'#d2b212')+
       '<h3>Não foi possível continuar com esse CPF</h3><p>Isso pode acontecer se você ainda não criou sua conta no app ou se ainda não é cliente Algar. Escolha como deseja continuar.</p>'+
       '<div class="stack">'+btn('Criar conta',{act:'sheet-criar'})+btn('Ver ofertas Algar',{act:'offers',kind:'secondary'})+'</div></div>';
   }
