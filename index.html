@@ -121,6 +121,7 @@ h2.h1{font-size:18px;line-height:1.3;font-weight:600;margin:0;color:var(--g900)}
 .band span{display:block;font-size:12px;font-weight:400;color:var(--g700)}
 .band button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--pd);font:600 14px var(--font);padding:8px 8px 4px;text-decoration:none}
 .sup{margin-top:auto;padding-top:24px;display:flex;justify-content:center}
+.kbopen .sup{margin-bottom:-28px}
 .sup button{border:0;background:transparent;color:var(--pd);font:600 14px var(--font);padding:12px 16px;text-decoration:none}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:24px;border:0;font:600 16px var(--font);padding:0 16px;transition:background .2s,transform .1s}
 .btn:active:not(:disabled){transform:scale(.985)}
@@ -128,6 +129,7 @@ h2.h1{font-size:18px;line-height:1.3;font-weight:600;margin:0;color:var(--g900)}
 .btn.primary:disabled{background:var(--g600);cursor:default}
 .btn.secondary{background:#fff;color:var(--pd);border:1px solid var(--pd)}
 .btn.tertiary{background:transparent;color:var(--pd)}
+.btn.tertiary:disabled{color:var(--g600);cursor:default}
 .btn.white{background:#fff;color:var(--pd)}
 .btn.sm{height:41px;width:auto;font-size:12px;font-weight:400;padding:0 16px}
 .spin{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite;display:block}
@@ -534,8 +536,7 @@ function ladder(){
   var lvl=S.exp, done=S.timer===0;
   var alt=S.channel==='sms'?{t:'Receber por e-mail',d:MAIL,i:'mail'}:{t:'Receber por SMS',d:PHONE,i:'smartphone'};
   var h='';
-  h+= done ? '<div class="'+(S.justExpired?'fadein':'')+'" style="margin-top:12px">'+btn('Reenviar código',{act:'resend',kind:'tertiary'})+'</div>'
-           : '<div class="timer" aria-live="off">Reenviar código em '+fmtTime(S.timer)+'</div>';
+  h+='<div style="margin-top:12px">'+btn(done?'Reenviar código':'Reenviar código em '+fmtTime(S.timer),{act:'resend',kind:'tertiary',disabled:!done})+'</div>';
   if(lvl>=1) h+='<div class="divider" style="margin-top:16px">Outras opções</div><div style="margin-top:16px">'+optCard({act:'alt-channel',icon:alt.i,title:alt.t,desc:alt.d})+'</div>';
   if(lvl>=2) h+=bio();
   h+=sup();
@@ -663,6 +664,7 @@ function renderKb(){
   if(f){buildKb(kb,f);}
   kb.classList.toggle('open',open);
   $('#screen').style.setProperty('--kbh',open?kb.offsetHeight+'px':'0px');
+  $('#screen').classList.toggle('kbopen',open);
 }
 function buildKb(kb,f){
   kb.classList.toggle('and',OS==='android');
@@ -793,7 +795,7 @@ function startTimer(){
   clr('timer');S.timer=timerMax();
   T.timer=setInterval(function(){
     if(S.screen!=='codigo'){clr('timer');return;}
-    if(S.timer>0){S.timer--;var expired=S.timer===0;if(expired){S.exp++;S.justExpired=true;}render({enter:false,scrollEnd:expired});}
+    if(S.timer>0){S.timer--;var expired=S.timer===0;if(expired){S.justExpired=true;}render({enter:false});}
   },1000);
 }
 function scheduleArrival(){
@@ -1009,7 +1011,7 @@ function act(a,arg){
     case 'sheet-criar':closeSheet(function(){S.flow='pa';S.scnId='';ensureFlow('pa');sync();S.cpfFails=0;S.scen.cpf='ok';S.invalid=false;go('doc','doc');});break;
     case 'metodo-sel':S.metodo=arg;render({enter:false});break;
     case 'metodo-go':if(S.metodo)startCode(S.metodo);else snack('Escolha SMS ou e-mail para continuar');break;
-    case 'resend':S.code='';S.codeStatus='idle';startTimer();scheduleArrival();snack('Novo código enviado');render({enter:false});break;
+    case 'resend':S.exp++;S.code='';S.codeStatus='idle';startTimer();scheduleArrival();snack('Novo código enviado');render({enter:false});break;
     case 'alt-channel':var keepExp=S.exp;startCode(S.channel==='sms'?'email':'sms');S.exp=keepExp;render({enter:false});snack('Enviado por '+(S.channel==='sms'?'SMS':'e-mail'));break;
     case 'senha-go':{
       var all=rules(S.pw1).every(function(x){return x[1];});
