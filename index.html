@@ -224,6 +224,7 @@ h2.h1{font-size:18px;line-height:1.3;font-weight:600;margin:0;color:var(--g900)}
 /* overlays */
 .toast{position:absolute;top:52px;left:15px;right:15px;z-index:70;border-radius:8px;background:var(--g400);padding:20px 12px 12px;display:flex;gap:12px;animation:tin .3s cubic-bezier(.2,.8,.2,1);overflow:hidden}
 .toast.err{background:var(--errl)}
+.toast.warn{background:#fff0b8}
 .toast .ti{flex:none;padding-top:1px}
 .toast .tb{flex:1;min-width:0}
 .toast .t1{font:600 14px/1.3 var(--font);color:var(--g900)}
@@ -302,6 +303,12 @@ body[data-os="android"] .homebar.light{background:#fff;opacity:.8}
 .knum.and .t1{grid-column:4;grid-row:1/3;height:auto}
 .knum.and .t2{grid-column:4;grid-row:3/5;height:auto}
 
+.scnnote{position:fixed;left:calc(50% + 250px);top:50%;transform:translateY(-50%);width:250px;background:var(--bar);color:var(--bar-ink);border-radius:18px;padding:14px 16px;font-size:13px;line-height:1.45;box-shadow:0 6px 20px rgba(40,50,50,.12);z-index:4}
+.scnnote[hidden]{display:none}
+.scnnote b.t{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--pd);margin-bottom:6px}
+.scnnote code{font:600 13px ui-monospace,Menlo,monospace;background:rgba(10,100,90,.1);padding:1px 6px;border-radius:6px}
+.scnnote button{margin-top:10px;border:0;border-radius:20px;background:var(--pd);color:#fff;font:600 13px var(--font);padding:8px 14px;cursor:pointer}
+@media (max-width:1000px){.scnnote{position:static;transform:none;width:min(420px,calc(100% - 24px));padding:10px 14px;font-size:12px;line-height:1.4;border-radius:14px;flex:none}.scnnote b.t{margin-bottom:3px}.scnnote button{margin-top:6px;padding:6px 12px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important}}
 </style>
 </head>
@@ -318,6 +325,7 @@ body[data-os="android"] .homebar.light{background:#fff;opacity:.8}
     <span class="div"></span>
     <button class="reset" id="reset">Reiniciar</button>
   </div>
+  <aside class="scnnote" id="scnnote" hidden></aside>
   <div class="device" id="device">
     <div class="screen" id="screen">
       <div class="island"></div>
@@ -389,7 +397,8 @@ function docVal(){return S.tipo==='pj'?S.cnpj:S.cpf;}
 function docFmt(){return S.tipo==='pj'?fmtCnpj(S.cnpj):fmtCpf(S.cpf);}
 function docValid(){return S.tipo==='pj'?cnpjOk(S.cnpj):cpfOk(S.cpf);}
 function fmtTime(s){return '0:'+(s<10?'0':'')+s;}
-function timerMax(){return S.scen.rapido?10:45;}
+var RESEND_LIMIT=3;
+function timerMax(){return 30;}
 function clr(k){if(T[k]){clearTimeout(T[k]);clearInterval(T[k]);T[k]=null;}}
 
 var P={ /* ícones (Feather) */
@@ -419,7 +428,7 @@ var LOGO='<svg width="24" height="27" viewBox="0 0 24 27.22" fill="none" aria-hi
 function hdr(back){return '<div class="hdr">'+(back?'<button class="bk" data-act="back" aria-label="Voltar">'+ic('chevron-left',20,'var(--g700)')+'</button>':'<span></span>')+LOGO+'</div>';}
 function stick(x){return '<div class="top">'+x+'</div>';}
 /* progresso contínuo: o Método enche metade do 2º segmento e o Código enche a outra metade */
-var PV={doc:1,metodo:1.5,codigo:2,senha:3};
+var PV={doc:1,metodo:1.5,codigo:2,limite:2,senha:3};
 function prog(){
   var to=PV[S.screen]||1, from=(S.progFrom!=null?S.progFrom:to);
   function seg(v,i){return Math.max(0,Math.min(1,v-(i-1)));}
@@ -529,7 +538,7 @@ V.metodo=function(){
    optCard({act:'metodo-sel',arg:'sms',icon:'smartphone',g:true,title:'SMS',desc:PHONE,radio:true,sel:S.metodo==='sms'})+
    optCard({act:'metodo-sel',arg:'email',icon:'mail',g:true,title:'E-mail',desc:MAIL,radio:true,sel:S.metodo==='email'})+
    '</div><div class="block" style="margin-top:24px">'+btn('Continuar',{act:'metodo-go'})+'</div>'+
-   '<div class="divider" style="margin-top:24px">ou</div>'+bio()+sup()+'</div></div>';
+   '<div class="divider" style="margin-top:24px">ou</div>'+bio()+'</div></div>';
 };
 
 function ladder(){
@@ -539,7 +548,6 @@ function ladder(){
   h+='<div style="margin-top:12px">'+btn(done?'Reenviar código':'Reenviar código em '+fmtTime(S.timer),{act:'resend',kind:'tertiary',disabled:!done})+'</div>';
   if(lvl>=1) h+='<div class="divider" style="margin-top:16px">Outras opções</div><div style="margin-top:16px">'+optCard({act:'alt-channel',icon:alt.i,title:alt.t,desc:alt.d})+'</div>';
   if(lvl>=2) h+=bio();
-  h+=sup();
   return h;
 }
 
@@ -561,6 +569,14 @@ V.codigo=function(){
    ((ver||okk)?'':ladder())+'</div></div>';
 };
 
+
+V.limite=function(){
+  return '<div class="sheet enter '+S.dir+'" data-scroll>'+hdr(true)+'<div class="pg" style="display:flex;flex-direction:column;min-height:calc(100% - 64px)">'+
+   '<div style="margin-top:32px">'+ic('alert-circle',32,'var(--err)')+'</div>'+
+   '<h2 class="h1" style="margin-top:20px">Você atingiu o limite de envios</h2>'+
+   '<p class="sub" style="margin-top:12px">Por segurança, pausamos o envio de códigos. Você pode tentar novamente em 24 horas ou falar com o nosso suporte agora.</p>'+
+   '<div style="margin-top:auto;padding-top:24px;display:grid;gap:12px;padding-bottom:24px">'+btn('Falar com o suporte',{act:'support'})+btn('Voltar para o login',{act:'to-login',kind:'secondary'})+'</div></div></div>';
+};
 
 V.senha=function(){
   var pa=S.flow==='pa', r=rules(S.pw1), all=r.every(function(x){return x[1];});
@@ -624,9 +640,9 @@ function sheetHTML(){
 function toastHTML(){
   var h='';
   if(S.toast){
-    var t=S.toast, err=t.kind==='err';
-    h+='<div class="toast'+(err?' err':'')+(S.toastOut?' out':'')+'" role="status" aria-live="polite">'+(err?'<span class="line"></span>':'')+
-      '<span class="ti">'+ic(err?'alert-circle':'info',24,err?'var(--err)':'var(--pm)')+'</span><div class="tb"><div class="t2">'+esc(t.desc)+'</div>'+
+    var t=S.toast, err=t.kind==='err', warn=t.kind==='warn';
+    h+='<div class="toast'+(err?' err':'')+(warn?' warn':'')+(S.toastOut?' out':'')+'" role="status" aria-live="polite">'+(err?'<span class="line"></span>':'')+
+      '<span class="ti">'+ic(err||warn?'alert-circle':'info',24,err?'var(--err)':(warn?'#8a6400':'var(--pm)'))+'</span><div class="tb"><div class="t2">'+esc(t.desc)+'</div>'+
       (t.btn?'<button class="tbtn'+(t.act==='support'?' semi':'')+'" data-act="toast-btn">'+esc(t.btn)+'</button>':'')+'</div><button class="tx" data-act="toast-close" aria-label="Fechar aviso">'+ic('x',24,'var(--g900)')+'</button></div>';
   }
     return h;
@@ -745,6 +761,16 @@ function render(opts){
   S.popIdx=-1;S.focusAnim='';S.justExpired=false;
   if(scr==='senha'){S.prevRules=rules(S.pw1).map(function(x){return x[1];});S.prevMatch=S.pw1.length>0&&S.pw1===S.pw2;}else{S.prevRules=null;S.prevMatch=false;}
   if(S.focus)revealForm();
+  updateNote();
+}
+function updateNote(){
+  var n=document.getElementById('scnnote');if(!n)return;
+  if(S.scnId!=='nochega'||S.screen!=='codigo'){var was=!n.hidden;n.hidden=true;if(was)fit();return;}
+  var sms=S.channel==='sms';
+  n.innerHTML='<b class="t">Nota do concept</b>'+(sms
+    ?'Neste cenário o SMS <b>não chega, de propósito</b>, para mostrar a ajuda gradual. Não é um erro do concept. Para seguir o fluxo mesmo assim, digite o código <code>'+CODE+'</code>, ou escolha receber por e-mail.'
+    :'O e-mail chega normalmente. O código é <code>'+CODE+'</code>.')+'<br>Limite: '+RESEND_LIMIT+' reenvios. Um novo pedido depois disso abre a tela de limite.<br><button type="button" data-note="fill">Preencher código '+CODE+'</button> <button type="button" data-note="skip">Pular contador</button>';
+  n.hidden=false;fit();
 }
 /* rola a folha como o iPhone: o campo em foco e o botão principal precisam aparecer acima do teclado */
 function revealForm(){
@@ -761,7 +787,7 @@ function revealForm(){
   else if(fr.top<top)want=-(top-fr.top)/k;
   if(Math.abs(want)>1){var y=Math.max(0,sh.scrollTop+want);if(sh.scrollTo)sh.scrollTo({top:y,behavior:'smooth'});else sh.scrollTop=y;}
 }
-var ORD={welcome:0,conta:1,login:1,doc:2,metodo:3,codigo:4,senha:5,loading:6,sucesso:7,home:8};
+var ORD={welcome:0,conta:1,login:1,doc:2,metodo:3,codigo:4,limite:4.5,senha:5,loading:6,sucesso:7,home:8};
 function go(scr,focus,o){
   clr('toast');S.toast=null;S.toastOut=false;clr('sheetOut');S.sheet=null;S.sheetOut=false;
   S.dir=(ORD[scr]<ORD[S.screen])?'back':'fwd';S.progFrom=PV[S.screen];
@@ -827,7 +853,7 @@ function onDocChange(){
   if(d.length===docMax()&&S.screen==='doc'){
     if(!docValid()){
       S.invalid=true;
-      if(S.flow==='rd'){S.cpfFails++;if(S.cpfFails>=3){clr('toast');S.toastOut=false;S.toast={kind:'neutral',persist:true,desc:'Está tendo dificuldades com seu acesso? Nosso suporte pode ajudar você',btn:'Falar com o suporte',act:'support'};}}
+      if(S.flow==='rd'){S.cpfFails++;if(S.cpfFails>=3){clr('toast');S.toastOut=false;S.toast={kind:'warn',persist:true,desc:S.tipo==='pj'?'Esse CNPJ continua inválido. Confira o número da empresa, com os 14 dígitos.':'Esse CPF continua inválido. Confira se digitou o seu número, com os 11 dígitos.'};}}
     }
   }
 }
@@ -921,7 +947,7 @@ var SCN=[
  {id:'nochega',g:'both',grp:1,t:'Código não chega · ajuda gradual',scen:{chega:false},start:'codigo'},
  {id:'pa-tem',g:'pa',grp:2,t:'CPF sem criação · já tem conta ou não é cliente',scen:{cpf:'tem'},start:'doc'},
  {id:'rd-sem',g:'rd',grp:2,t:'CPF sem cadastro',scen:{cpf:'sem'},start:'doc'},
- {id:'rd-cpf3',g:'rd',grp:2,t:'CPF inválido na 3ª tentativa · suporte',scen:{},start:'doc-empty',fails:2}
+ {id:'rd-cpf3',g:'rd',grp:2,t:'CPF inválido na 3ª tentativa · aviso',scen:{},start:'doc-empty',fails:2}
 ];
 var GROUPS=['Jornadas principais','Jornadas alternativas','Casos especiais'];
 var BUILT='';
@@ -1004,6 +1030,7 @@ function act(a,arg){
     case 'toast-close':hideToast();break;
     case 'toast-btn':{var t=S.toast;if(t&&t.act==='offers')snack('No app, abre as ofertas no e-commerce da Algar');else snack('Leva para a Central de atendimento');break;}
     case 'support':snack('Leva para a Central de atendimento');break;
+    case 'to-login':go('login',null);break;
     case 'offers':snack('No app, abre as ofertas no e-commerce da Algar');break;
     case 'snack':snack(arg);break;
     case 'sheet-close':closeSheet(function(){if(S.screen==='doc'){S.focus='doc';S.focusAnim='doc';}render({enter:false});});break;
@@ -1011,7 +1038,7 @@ function act(a,arg){
     case 'sheet-criar':closeSheet(function(){S.flow='pa';S.scnId='';ensureFlow('pa');sync();S.cpfFails=0;S.scen.cpf='ok';S.invalid=false;go('doc','doc');});break;
     case 'metodo-sel':S.metodo=arg;render({enter:false});break;
     case 'metodo-go':if(S.metodo)startCode(S.metodo);else snack('Escolha SMS ou e-mail para continuar');break;
-    case 'resend':S.exp++;S.code='';S.codeStatus='idle';startTimer();scheduleArrival();snack('Novo código enviado');render({enter:false});break;
+    case 'resend':if(S.exp>=RESEND_LIMIT){S.focus=null;clr('snack');S.snack=null;go('limite',null);break;}S.exp++;S.code='';S.codeStatus='idle';startTimer();scheduleArrival();snack('Novo código enviado');render({enter:false});break;
     case 'alt-channel':var keepExp=S.exp;startCode(S.channel==='sms'?'email':'sms');S.exp=keepExp;render({enter:false});snack('Enviado por '+(S.channel==='sms'?'SMS':'e-mail'));break;
     case 'senha-go':{
       var all=rules(S.pw1).every(function(x){return x[1];});
@@ -1075,15 +1102,20 @@ window.addEventListener('pointerup',function(){
 $('#scenario').addEventListener('change',function(){applyScn(this.value);});
 $('#p-ios').addEventListener('click',function(){setOS('ios');});
 $('#p-and').addEventListener('click',function(){setOS('android');});
+document.getElementById('scnnote').addEventListener('click',function(e){
+  if(e.target.closest('[data-note="skip"]')&&S.screen==='codigo'){S.timer=0;clr('timer');render({enter:false});return;}
+  if(!e.target.closest('[data-note="fill"]')||S.screen!=='codigo')return;
+  clr('arrive');S.notif=null;S.focus='otp';cascadeFill();
+});
 $('#reset').addEventListener('click',function(){applyScn(S.scnId||scnFor(S.flow)[0].id,S.flow);});
 $('#f-pa').addEventListener('click',function(){if(S.flow!=='pa')setFlow('pa');});
 $('#f-rd').addEventListener('click',function(){if(S.flow!=='rd')setFlow('rd');});
 
 /* escala do celular conforme a janela */
 function fit(){
-  var dev=$('#device'),mobile=window.innerWidth<=520;
-  if(mobile){var th=($('.toolbar')||{offsetHeight:0}).offsetHeight,s=Math.min(window.innerWidth/393,(window.innerHeight-th)/852);SCALE=s;dev.style.transform='scale('+s+')';dev.style.transformOrigin='top left';dev.style.width='393px';dev.style.height='852px';dev.style.margin='0 '+(393*s-393)+'px '+(852*s-852)+'px 0';dev.style.alignSelf='center';}
-  else{var avail=window.innerHeight-110,sc=Math.min(1,avail/876);SCALE=sc;dev.style.transform='scale('+sc+')';dev.style.transformOrigin='center top';dev.style.margin='0 0 '+(876*sc-876)+'px';dev.style.width='';dev.style.height='';dev.style.alignSelf='';}
+  var dev=$('#device'),mobile=window.innerWidth<=520,nt=$('#scnnote'),nh=(nt&&!nt.hidden&&window.innerWidth<=1000)?nt.offsetHeight+18:0;
+  if(mobile){var th=($('.toolbar')||{offsetHeight:0}).offsetHeight,s=Math.min(window.innerWidth/393,(window.innerHeight-th-nh)/852);SCALE=s;dev.style.transform='scale('+s+')';dev.style.transformOrigin='top left';dev.style.width='393px';dev.style.height='852px';dev.style.margin='0 '+(393*s-393)+'px '+(852*s-852)+'px 0';dev.style.alignSelf='center';}
+  else{var avail=window.innerHeight-110-nh,sc=Math.min(1,avail/876);SCALE=sc;dev.style.transform='scale('+sc+')';dev.style.transformOrigin='center top';dev.style.margin='0 0 '+(876*sc-876)+'px';dev.style.width='';dev.style.height='';dev.style.alignSelf='';}
 }
 window.addEventListener('resize',fit);
 
